@@ -101,7 +101,13 @@ img.foto{border:0;box-shadow:0 20px 50px #0008}
     <svg class="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#7ed957"/><path d="M5.5 9c4.5-1.2 9-.8 13 1.4M6.2 12.4c3.7-.9 7.2-.5 10.5 1.3M7 15.6c3-.6 5.6-.3 8 1" stroke="#121212" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>
     <h1 style="font-size:26px">Il Wrapped di <span class="lime">Sandro</span> è pronto</h1>
     <p class="sub">Per la migliore esperienza, alza il volume.</p>
-    <button class="btn g" id="go">Tocca per iniziare</button>
+    <form id="pwf" style="display:grid;gap:10px;width:100%;max-width:280px" autocomplete="off">
+      <label for="pw" class="sub" style="margin:0">Inserisci la password per aprire il biglietto</label>
+      <input id="pw" type="password" autocomplete="off" style="padding:12px 16px;border-radius:99px;border:2px solid #ffffff40;background:#1c1c1c;color:#fff;font:500 16px var(--f-b);text-align:center">
+      <p class="sub" style="margin:0;font-size:12px;opacity:.6" id="hint"></p>
+      <p id="pwerr" role="alert" style="margin:0;font-size:13px;color:#ff8d84;min-height:18px"></p>
+      <button class="btn g" id="go" type="submit" style="margin:0">Entra</button>
+    </form>
   </div>
   <div class="bars" id="bars"></div>
   <div class="top"><button id="back" aria-label="Schermata precedente">←</button><svg class="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.5 9c4.5-1.2 9-.8 13 1.4M6.2 12.4c3.7-.9 7.2-.5 10.5 1.3M7 15.6c3-.6 5.6-.3 8 1" stroke="#121212" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg><button id="mute" aria-label="Audio on/off">🔊</button></div>
@@ -129,7 +135,9 @@ const CFG = {
   habitat: 'Su uno scooter, tra risaie, templi e un casco che non c’è.',
   amici: [['Compagno 1','Il più puntuale'],['Compagno 2','Il più affamato'],['Compagno 3','Il più stonato'],['Compagno 4','Il più fotografo'],['Compagno 5','Il più dormiglione']],
   messaggio: 'Quest’anno hai fatto i biglietti più belli e strutturati per tutti noi. Stavolta il biglietto è per te.',
-  firma: 'Il tuo gruppo'
+  firma: 'Il tuo gruppo',
+  passwordHash: '0908593f10eb774f68ac5b99f5e8f5a43e16a4f2536dda23104dbec16cdf5eb6',   // SHA-256 della password (minuscolo, senza spazi)
+  indizio: 'Il tuo nome + i tuoi anni'
 };
 /* ================================================= */
 const N = CFG.nome;
@@ -221,7 +229,14 @@ phone.addEventListener('pointercancel',()=>{paused=false;down=0});
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev() });
 document.getElementById('back').onclick=prev;
 document.getElementById('mute').onclick=function(){ muted=!muted; aud.muted=muted; const v=curVid(); if(v) v.muted=muted; this.textContent=muted?'🔇':'🔊' };
-document.getElementById('go').onclick=()=>{ document.getElementById('start').classList.add('off'); started=true; show(0) };
+document.getElementById('hint').textContent='Indizio: '+CFG.indizio;
+document.getElementById('pwf').addEventListener('submit',async e=>{
+  e.preventDefault(); const err=document.getElementById('pwerr'), v=document.getElementById('pw').value.trim().toLowerCase();
+  let ok=false;
+  try{ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)); ok=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===CFG.passwordHash }catch(_){ err.textContent='Il browser non supporta il controllo. Apri la pagina da https.'; return }
+  if(!ok){ err.textContent='Password sbagliata, riprova.'; return }
+  document.getElementById('start').classList.add('off'); started=true; show(0);
+});
 document.addEventListener('click',e=>{
   if(e.target.id==='replay') show(0);
   if(e.target.id==='copy'){ const b=e.target; try{ navigator.clipboard.writeText(location.href).then(()=>b.textContent='Link copiato',()=>b.textContent='Copia non riuscita') }catch(_){ b.textContent='Copia non riuscita' } }
