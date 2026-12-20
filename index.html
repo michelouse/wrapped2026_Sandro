@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandro Wrapped 2026</title>
+<meta name="claude:search" content="Biglietto di auguri di compleanno in formato storie verticali, ispirato a Spotify Wrapped. Si sfoglia con un tap tra schermate con sfondi fluidi colorati, numeri giganti, classifiche, un video di saluto e un messaggio finale. Pensato per il telefono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: scuro #121212 + verde #7ed957, viola #6b4eff, rosso #ff4b3e, ciano #28e0d8, lime testo #e6ff5c, lilla #b9a8ff.
+   Layout: telefono verticale 9:16 con storie a tap. Display Unbounded, corpo DM Sans. */
+:root{--ink:#121212;--lime:#e6ff5c;--lilla:#b9a8ff;--verde:#7ed957;--viola:#6b4eff;--rosso:#ff4b3e;--ciano:#28e0d8;--f-d:'Unbounded','Arial Black',sans-serif;--f-b:'DM Sans',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#fff;font-family:var(--f-b);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+body{display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:100%;height:100%;max-width:440px;max-height:900px;background:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (min-width:480px) and (min-height:700px){#phone{border-radius:28px;height:min(100%,900px);box-shadow:0 0 0 1px #2a2a2a,0 30px 80px #000a}}
+.bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;z-index:20}
+.bar{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.bar.done i{width:100%}
+.top{position:absolute;top:calc(24px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.top button{width:36px;height:36px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.top button:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.logo{width:26px;height:26px}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 28px 90px;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s}
+.scr.on{opacity:1;visibility:visible}
+.bg{position:absolute;inset:0;overflow:hidden;z-index:0;background:var(--ink)}
+.bg b{position:absolute;border-radius:50%;filter:blur(38px);opacity:.9;animation:drift 9s ease-in-out infinite alternate}
+.bg b:nth-child(1){width:70%;height:34%;left:-15%;top:-6%;background:var(--c1)}
+.bg b:nth-child(2){width:80%;height:30%;right:-25%;top:8%;background:var(--c2);animation-delay:-3s}
+.bg b:nth-child(3){width:90%;height:30%;left:-20%;bottom:-8%;background:var(--c3);animation-delay:-5s}
+.bg b:nth-child(4){width:50%;height:22%;right:-10%;bottom:12%;background:var(--c4);animation-delay:-7s}
+@keyframes drift{to{transform:translate(18%,10%) scale(1.25) rotate(25deg)}}
+.pal-a{--c1:#28e0d8;--c2:#ff4b3e;--c3:#7ed957;--c4:#6b4eff}
+.pal-b{--c1:#6b4eff;--c2:#b9a8ff;--c3:#3a2bd6;--c4:#ff4b3e}
+.pal-c{--c1:#ff4b3e;--c2:#ff9a3c;--c3:#6b4eff;--c4:#28e0d8}
+.pal-d{--c1:#7ed957;--c2:#1c6b4a;--c3:#28e0d8;--c4:#6b4eff}
+.pal-dark .bg b{opacity:.25}
+.rings{position:absolute;left:50%;width:150%;aspect-ratio:1;transform:translateX(-50%);z-index:1;pointer-events:none}
+.rings.t{top:-95%}.rings.b{bottom:-95%}
+.rings i{position:absolute;inset:0;border-radius:50%;border:16px solid var(--viola);filter:blur(5px);animation:ring 3.2s ease-in-out infinite alternate}
+.rings i:nth-child(2){inset:7%;border-color:var(--verde);animation-delay:-.6s}
+.rings i:nth-child(3){inset:14%;border-color:var(--lilla);animation-delay:-1.2s}
+.rings i:nth-child(4){inset:21%;border-color:var(--ciano);animation-delay:-1.8s}
+@keyframes ring{to{transform:scale(1.07)}}
+.z{position:relative;z-index:5;width:100%}
+h1,h2,.big{font-family:var(--f-d);font-weight:800;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(22px,6.4vw,30px)}
+.lime{color:var(--lime)}.lilla{color:var(--lilla)}.cy{color:var(--ciano)}.ro{color:#ff8d84}
+.sub{margin-top:14px;font-size:14px;line-height:1.45;opacity:.85;text-wrap:balance}
+.big{font-size:clamp(84px,30vw,132px);font-weight:900;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums}
+.big.m{font-size:clamp(56px,19vw,84px)}
+.scr.a .z>*{opacity:0;transform:translateY(16px);animation:up .6s forwards}
+.scr.a .z>*:nth-child(2){animation-delay:.25s}.scr.a .z>*:nth-child(3){animation-delay:.5s}.scr.a .z>*:nth-child(4){animation-delay:.75s}.scr.a .z>*:nth-child(5){animation-delay:1s}.scr.a .z>*:nth-child(6){animation-delay:1.25s}
+@keyframes up{to{opacity:1;transform:none}}
+.list{list-style:none;text-align:left;margin-top:18px}
+.list li{display:flex;gap:14px;align-items:center;padding:11px 0;font-family:var(--f-d);font-weight:800;font-size:clamp(17px,5vw,22px);border-bottom:1px solid #ffffff1f}
+.list li span{font-family:var(--f-b);font-weight:700;font-size:14px;width:18px;color:#ffffffb0}
+.list li small{display:block;font-family:var(--f-b);font-weight:400;font-size:12px;opacity:.7;margin-top:2px}
+.list li:first-child{color:var(--lime)}
+.list.c li:first-child{color:#fff}
+.cover{width:min(62vw,250px);aspect-ratio:1;margin:0 auto 20px;border-radius:6px;background:conic-gradient(from 20deg,#ff4b3e,#e6ff5c,#28e0d8,#6b4eff,#ff4b3e);display:grid;place-items:center;box-shadow:0 20px 50px #0008;font-family:var(--f-d);font-weight:900;font-size:44px;color:#121212}
+.cover.v{width:min(70vw,280px);aspect-ratio:9/16;background:#1b1b1b;border:2px dashed #ffffff55;overflow:hidden;font-family:var(--f-b);font-size:14px;font-weight:500;color:#fff;padding:20px;line-height:1.4;position:relative}
+.cover.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{margin-top:20px;background:#fff;color:#121212;border:0;border-radius:99px;padding:12px 22px;font:700 14px var(--f-b);cursor:pointer}
+.btn.g{background:var(--lime)}
+.tag{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:99px;background:#ffffff1f;font-size:12px}
+.sun{position:absolute;inset:0;z-index:0;background:linear-gradient(#ffb15a 0,#ff7b54 38%,#7a3a6e 62%,#1f2a5a 100%)}
+.sun::before{content:"";position:absolute;left:50%;top:34%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:#fff3b0;box-shadow:0 0 90px 40px #ffd37a99}
+.sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(#1d3b6e 0 6px,#2a5aa0 6px 12px);opacity:.85;animation:wave 3s linear infinite}
+@keyframes wave{to{background-position:0 12px}}
+.person{display:flex;align-items:center;gap:14px}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 16px var(--f-d);color:#121212;background:var(--c,var(--lime))}
+.hint{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;opacity:.6;z-index:20;pointer-events:none}
+#start{position:absolute;inset:0;z-index:40;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;text-align:center}
+#start.off{display:none}
+#start .logo{width:64px;height:64px}
+#fx{position:absolute;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
+.ph{font-size:11px;opacity:.55;margin-top:10px}
+.foto{width:min(66vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin:0 auto;display:grid;place-items:center;background:linear-gradient(135deg,#ffffff22,#ffffff0d);border:2px dashed #ffffff55;font-size:13px;opacity:1}
+img.foto{border:0;box-shadow:0 20px 50px #0008}
+.hb{height:44px;border-radius:8px;width:0;margin-top:8px;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .5s}
+.scr.a .hb{width:var(--w)}
+.row{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 0;border-bottom:1px solid #ffffff1f}
+.row b{font:900 clamp(44px,14vw,60px)/1 var(--f-d);min-width:52px}
+.row span{font-size:15px;font-weight:500;line-height:1.3}
+.endcard{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:var(--ink)}
+.endcard.on{display:flex}
+</style>
+
+<div id="phone">
+  <div id="start">
+    <svg class="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#7ed957"/><path d="M5.5 9c4.5-1.2 9-.8 13 1.4M6.2 12.4c3.7-.9 7.2-.5 10.5 1.3M7 15.6c3-.6 5.6-.3 8 1" stroke="#121212" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>
+    <h1 style="font-size:26px">Il Wrapped di <span class="lime">Sandro</span> è pronto</h1>
+    <p class="sub">Per la migliore esperienza, alza il volume.</p>
+    <button class="btn g" id="go">Tocca per iniziare</button>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div class="top"><button id="back" aria-label="Schermata precedente">←</button><svg class="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.5 9c4.5-1.2 9-.8 13 1.4M6.2 12.4c3.7-.9 7.2-.5 10.5 1.3M7 15.6c3-.6 5.6-.3 8 1" stroke="#121212" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg><button id="mute" aria-label="Audio on/off">🔊</button></div>
+  <div id="stage"></div>
+  <canvas id="fx"></canvas>
+  <audio id="aud" preload="auto"></audio>
+</div>
+
+<script>
+/* ============ CONTENUTI: modifica qui ============ */
+const CFG = {
+  nome: 'Sandro',
+  eta: 34,
+  biglietti: 4,
+  audioPrincipale: '',             // es. 'media/canzone.mp3'
+  video: 'media/saluto.mp4',
+  generi: [['Tassisti dal GPS ottimista','Tocca per ascoltare'],['Venditori che non accettano un no'],['Scimmie con la passione per gli occhiali'],['Guide improvvisate'],['Compagni di viaggio pazienti']],
+  status: 'Ambasciatore dei Casi Umani',
+  casi: [   // dal n.3 al n.1. foto: 'media/foto1.jpg'
+    {n:3, titolo:'Il tassista dal GPS ottimista', desc:'Ti ha portato in 4 posti diversi, tutti sbagliati. Sempre sorridendo.', foto:''},
+    {n:2, titolo:'Il venditore di sarong', desc:'Hai detto no 11 volte. Ne hai comprati 3.', foto:''},
+    {n:1, titolo:'La scimmia ladra', desc:'Il tuo caso umano più ascoltato. Ti ha fregato gli occhiali e non ha mai chiesto scusa.', foto:''}
+  ],
+  brano: ['La colonna sonora del viaggio','Artista (segnaposto)'],
+  habitat: 'Su uno scooter, tra risaie, templi e un casco che non c’è.',
+  amici: [['Compagno 1','Il più puntuale'],['Compagno 2','Il più affamato'],['Compagno 3','Il più stonato'],['Compagno 4','Il più fotografo'],['Compagno 5','Il più dormiglione']],
+  messaggio: 'Quest’anno hai fatto i biglietti più belli e strutturati per tutti noi. Stavolta il biglietto è per te.',
+  firma: 'Il tuo gruppo'
+};
+/* ================================================= */
+const N = CFG.nome;
+const bg = (p) => `<div class="bg ${p}"><b></b><b></b><b></b><b></b></div>`;
+const rings = `<div class="rings t"><i></i><i></i><i></i><i></i></div><div class="rings b"><i></i><i></i><i></i><i></i></div>`;
+const li = (arr,cls='') => `<ul class="list ${cls}">${arr.map((a,i)=>`<li><span>${i+1}</span><div>${a[0]}${a[1]?`<small>${a[1]}</small>`:''}</div></li>`).join('')}</ul>`;
+const foto = (src) => src ? `<img class="foto" src="${src}" alt="">` : `<div class="foto ph">Foto da aggiungere</div>`;
+const caso = (c) => ({d:7500,pal:['pal-c','pal-d','pal-b'][c.n-1],html:`<div class="z">${foto(c.foto)}<p class="sub lime" style="margin:16px 0 2px;font-weight:700">N. ${c.n}</p><h2 class="lime" style="font-size:22px">${c.titolo}</h2><p class="sub">${c.desc}</p></div>`});
+
+const S = [
+ {d:5500,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture, ${N}.</h2><p class="sub">Hai fatto i biglietti per tutti.<br>Stavolta tocca a noi.</p></div>`},
+ {d:6000,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><p class="sub">Anni di saggezza. Quasi.<br>Abbiamo ripercorso il tuo anno.</p></div>`},
+ {d:6500,pal:'pal-a',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Ottimo!</p><div class="big cy" data-count="30">0</div><h2 class="cy" style="font-size:22px">giornate a Piccola Capri</h2><p class="sub">Il tuo habitat naturale: cicale, ghiaccioli e musica dei vicini.</p></div>`},
+ {d:7500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Il tuo momento più memorabile</p><h2 class="lime" style="font-size:22px">Pasqua: dalla cantina Carpineti alla casa al mare</h2><p class="sub" style="margin-top:18px">Dopo una degustazione generosa, il tragitto più sinuoso dell’anno. Guida: spericolata. Per fortuna siete arrivati interi.</p><span class="tag">Consiglio Wrapped: la prossima volta, un autista</span></div>`},
+ {d:8500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Albachiara, Fregene</h2><p class="sub" style="margin:6px 0 20px">Lettini prenotati contro lettini sognati</p><div style="text-align:left"><b class="lime" style="font-family:var(--f-d);font-size:30px" data-count="32">0</b> <span class="sub">prenotati</span><div class="hb" style="--w:21%;background:var(--lime)"></div></div><div style="text-align:left;margin-top:22px"><b class="ro" style="font-family:var(--f-d);font-size:30px" data-count="150">0</b> <span class="sub">che avresti voluto</span><div class="hb" style="--w:100%;background:#ff8d84"></div></div></div>`},
+ {d:9500,pal:'pal-d',html:`<div class="z"><h2 class="lime" style="font-size:20px;text-align:left;margin-bottom:18px">Il tuo anno in 4 numeri</h2><div class="row"><b class="cy">1</b><span>partita IVA aperta</span></div><div class="row"><b class="lime">2</b><span>monti scalati</span></div><div class="row"><b class="ro">3</b><span>sveglie all’alba di cui ti sei pentito</span></div><div class="row"><b class="lilla">4</b><span>biglietti di auguri fatti per il gruppo</span></div></div>`},
+ {d:6500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Il tuo tempo migliore</p><div class="big lime" style="font-size:clamp(64px,22vw,100px)">+<span data-count="100">0</span></div><h2 class="lime" style="font-size:22px">ore in coda per entrare ai locali</h2><p class="sub">Più di quattro giorni interi in fila, a guardare la schiena di qualcuno.</p></div>`},
+ {d:0,video:true,src:'media/romantico.mp4',pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:19px;margin-bottom:14px">E per questo, invece, in coda non ti sei lamentato</h2><div class="cover v" data-vbox><span>Video da aggiungere</span></div><p class="sub" style="margin-top:12px">Romantico, live. Il tuo artista dell’anno (a modo tuo).</p></div>`},
+ {d:6000,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 12px">Il tuo status</p><svg viewBox="0 0 200 200" width="180" style="display:block;margin:0 auto 14px"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e6ff5c"/><stop offset=".5" stop-color="#ff4b3e"/><stop offset="1" stop-color="#28e0d8"/></linearGradient></defs><g fill="url(#g)" stroke="#fff3" stroke-width="2"><circle cx="100" cy="55" r="38"/><circle cx="145" cy="100" r="38"/><circle cx="100" cy="145" r="38"/><circle cx="55" cy="100" r="38"/></g><circle cx="100" cy="100" r="22" fill="#121212"/></svg><h2 class="lime">${CFG.status}</h2><p class="sub">Sono tanti i casi umani. Tu li hai incontrati tutti.</p></div>`},
+ {d:5500,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">Tra i tanti casi umani incontrati in Indonesia, 3 ti sono rimasti dentro.</h2><p class="sub">Partiamo dal podio.</p></div>`},
+ caso(CFG.casi[0]), caso(CFG.casi[1]), caso(CFG.casi[2]),
+ {d:0,audio:true,pal:'pal-dark',html:`<div class="z"><p class="sub" style="margin:0 0 14px">La colonna sonora del viaggio</p><div class="cover">♪</div><h2 class="lime" style="font-size:22px">${CFG.brano[0]}</h2><p class="sub">${CFG.brano[1]}</p><button class="btn g" data-play>▶ Ascolta</button><p class="ph" data-ph></p></div>`},
+ {d:7000,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="text-align:left;font-size:20px">I tuoi compagni di viaggio più ascoltati</h2><div style="margin-top:14px;display:grid;gap:10px;text-align:left">${CFG.amici.map((a,i)=>`<div class="person"><div class="av" style="--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i]}">${i+1}</div><div><b style="font-family:var(--f-d);font-size:17px">${a[0]}</b><div style="font-size:12px;opacity:.75">${a[1]}</div></div></div>`).join('')}</div></div>`},
+ {d:7500,pal:'pal-d',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Ah, un’ultima cosa</p><h2 class="lime" style="font-size:20px">${CFG.messaggio}</h2><p class="sub">${CFG.firma}</p></div>`},
+ {d:6000,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">E ora… qualcuno vuole salutarti</h2><p class="sub">Direttamente dall’Indonesia.</p></div>`},
+ {d:0,video:true,final:true,pal:'pal-dark',html:`<div class="z"><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div><div class="endcard" id="endcard">${rings}<div class="z"><div class="big m lime" style="font-size:clamp(44px,15vw,64px)">2026</div><h2 class="lilla">Buon compleanno, ${N}!</h2><p class="sub">Il momento di gloria è tuo.</p><button class="btn g" id="copy">Copia il link</button> <button class="btn" id="replay">Rivedi dall’inizio</button></div></div>`}
+];
+
+const stage = document.getElementById('stage'), bars = document.getElementById('bars'), aud = document.getElementById('aud');
+let cur = -1, t0 = 0, elapsed = 0, dur = 5000, paused = false, started = false, raf = 0, muted = false;
+const nodes = S.map((s,i)=>{
+  const el = document.createElement('section'); el.className='scr';
+  el.innerHTML = (s.sun?'<div class="sun"></div>':bg(s.pal||'pal-a')) + s.html; stage.appendChild(el);
+  const b = document.createElement('div'); b.className='bar'; b.innerHTML='<i></i>'; bars.appendChild(b); return el;
+});
+const fills = [...bars.children].map(b=>b.firstChild);
+
+function show(i){
+  if(i<0) i=0; if(i>=S.length){ i=S.length-1; }
+  stopMedia(); document.getElementById('endcard')?.classList.remove('on'); cur=i; elapsed=0; t0=performance.now();
+  nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.remove('a'); if(k===i) requestAnimationFrame(()=>n.classList.add('a'))});
+  [...bars.children].forEach((b,k)=>{b.classList.toggle('done',k<i); fills[k].style.width = k<i?'100%':'0'});
+  const s=S[i], n=nodes[i];
+  dur = s.d || 8000;
+  n.querySelectorAll('[data-count]').forEach(c=>countUp(c,+c.dataset.count));
+  if(s.audio) setupAudio(n);
+  if(s.video) setupVideo(n);
+  
+}
+function countUp(el,to){ const st=performance.now(); (function f(now){ const p=Math.min(1,(now-st)/1800), v=Math.round(to*(1-Math.pow(1-p,3))); el.textContent=v.toLocaleString('it-IT'); if(p<1) requestAnimationFrame(f)})(st) }
+function stopMedia(){ aud.pause(); stage.querySelectorAll('video').forEach(v=>v.pause()) }
+const curVid=()=>nodes[cur]&&nodes[cur].querySelector('video');
+function setupAudio(n){
+  const btn=n.querySelector('[data-play]'), ph=n.querySelector('[data-ph]');
+  if(!CFG.audioPrincipale){ ph.textContent='(Audio da aggiungere: la schermata avanza da sola)'; btn.style.display='none'; dur=7000; return }
+  aud.src=CFG.audioPrincipale; dur=Infinity;
+  const play=()=>{ aud.play().catch(()=>{}); btn.textContent='❚❚ Pausa' };
+  btn.onclick=()=>{ if(aud.paused) play(); else { aud.pause(); btn.textContent='▶ Ascolta' } };
+  aud.onended=()=>next(); if(!muted) play();
+}
+function setupVideo(n){
+  const box=n.querySelector('[data-vbox]');
+  const src=S[cur].src||CFG.video, fin=!!S[cur].final;
+  if(!src){ dur=fin?Infinity:6000; box.innerHTML='<span>Video da aggiungere</span>'; if(fin) setTimeout(showEnd,6000); return }
+  box.style.border='0'; box.innerHTML=`<video src="${src}" playsinline ${muted?'muted':''}></video>`;
+  const v=box.firstChild; dur=Infinity; v.onended=fin?showEnd:next; v.play().catch(()=>{ dur=8000 });
+}
+function tick(now){
+  if(started && !paused && cur>=0 && isFinite(dur)){
+    elapsed += now-t0; fills[cur].style.width = Math.min(100,elapsed/dur*100)+'%';
+    if(elapsed>=dur){ t0=now; next(); }
+  } else if(started && !paused && cur>=0){
+    const m = S[cur].video ? curVid() : aud;
+    if(m && m.duration) fills[cur].style.width=(m.currentTime/m.duration*100)+'%';
+  }
+  t0=now; raf=requestAnimationFrame(tick);
+}
+function showEnd(){ if(cur!==S.length-1) return; fills[cur].style.width='100%'; document.getElementById('endcard').classList.add('on'); stopMedia(); confetti() }
+function next(){ if(cur<S.length-1) show(cur+1) }
+function prev(){ show(Math.max(0,cur-1)) }
+
+let down=0;
+const phone=document.getElementById('phone');
+phone.addEventListener('pointerdown',e=>{ if(e.target.closest('button,a')) return; down=performance.now(); paused=true; const v=curVid(); if(v&&!v.paused) v.pause() });
+phone.addEventListener('pointerup',e=>{ if(e.target.closest('button,a')||!down){paused=false;return} paused=false;
+  const v=curVid(); if(v&&!v.ended&&S[cur].video) v.play().catch(()=>{});
+  if(performance.now()-down<260){ const r=phone.getBoundingClientRect(); (e.clientX-r.left)<r.width*.33?prev():next() } down=0 });
+phone.addEventListener('pointercancel',()=>{paused=false;down=0});
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev() });
+document.getElementById('back').onclick=prev;
+document.getElementById('mute').onclick=function(){ muted=!muted; aud.muted=muted; const v=curVid(); if(v) v.muted=muted; this.textContent=muted?'🔇':'🔊' };
+document.getElementById('go').onclick=()=>{ document.getElementById('start').classList.add('off'); started=true; show(0) };
+document.addEventListener('click',e=>{
+  if(e.target.id==='replay') show(0);
+  if(e.target.id==='copy'){ const b=e.target; try{ navigator.clipboard.writeText(location.href).then(()=>b.textContent='Link copiato',()=>b.textContent='Copia non riuscita') }catch(_){ b.textContent='Copia non riuscita' } }
+});
+
+/* coriandoli */
+const cv=document.getElementById('fx'), cx=cv.getContext('2d'); let parts=[], cr=0;
+function confetti(){ cv.width=phone.clientWidth; cv.height=phone.clientHeight; parts=Array.from({length:110},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,r:4+Math.random()*5,c:['#e6ff5c','#28e0d8','#ff4b3e','#b9a8ff','#7ed957'][Math.random()*5|0],a:Math.random()*6}));
+  cancelAnimationFrame(cr); (function f(){ cx.clearRect(0,0,cv.width,cv.height); parts.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}); parts=parts.filter(p=>p.y<cv.height+20); if(parts.length) cr=requestAnimationFrame(f) })() }
+raf=requestAnimationFrame(tick);
+</script>
+</body>
+</html>
