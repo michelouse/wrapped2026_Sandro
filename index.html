@@ -92,6 +92,11 @@ img.foto{border:0;box-shadow:0 20px 50px #0008}
 .row{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 0;border-bottom:1px solid #ffffff1f}
 .row b{font:900 clamp(44px,14vw,60px)/1 var(--f-d);min-width:52px}
 .row span{font-size:15px;font-weight:500;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.chip{opacity:0;padding:7px 13px;border-radius:99px;background:var(--c);color:#121212;font:700 13px var(--f-b)}
+.scr.a .chip{animation:up .5s var(--d) forwards}
+.loopv{height:min(30vh,250px);aspect-ratio:3/4;margin:14px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px #0008}
+.loopv video{width:100%;height:100%;object-fit:cover;display:block}
 .endcard{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:var(--ink)}
 .endcard.on{display:flex}
 </style>
@@ -122,6 +127,7 @@ const CFG = {
   nome: 'Sandro',
   eta: 34,
   biglietti: 4,
+  musicaSottofondo: 'media/gechi-e-vampiri.mp3',  // MP3 di sottofondo (da caricare nella cartella media)
   audioPrincipale: '',             // es. 'media/canzone.mp3'
   video: 'media/saluto.mp4',
   generi: [['Tassisti dal GPS ottimista','Tocca per ascoltare'],['Venditori che non accettano un no'],['Scimmie con la passione per gli occhiali'],['Guide improvvisate'],['Compagni di viaggio pazienti']],
@@ -131,11 +137,12 @@ const CFG = {
     {n:2, titolo:'Il venditore di sarong', desc:'Hai detto no 11 volte. Ne hai comprati 3.', foto:''},
     {n:1, titolo:'La scimmia ladra', desc:'Il tuo caso umano più ascoltato. Ti ha fregato gli occhiali e non ha mai chiesto scusa.', foto:''}
   ],
-  brano: ['La colonna sonora del viaggio','Artista (segnaposto)'],
+  brano: ['Gechi e vampiri','Gerardina Trovato'],
   habitat: 'Su uno scooter, tra risaie, templi e un casco che non c’è.',
   amici: [['Compagno 1','Il più puntuale'],['Compagno 2','Il più affamato'],['Compagno 3','Il più stonato'],['Compagno 4','Il più fotografo'],['Compagno 5','Il più dormiglione']],
   messaggio: 'Quest’anno hai fatto i biglietti più belli e strutturati per tutti noi. Stavolta il biglietto è per te.',
   firma: 'Il tuo gruppo',
+  partecipanti: ['Emi','Marco','Valeria','Michi','Giulia','Chiara','Fefotti','Andrea Fuselli','Sofia','Andrea Bollici','Chiara','Andrea Sici','Simone Di Paolo','Elisa','Ludovica Dionisi'],
   passwordHash: '0908593f10eb774f68ac5b99f5e8f5a43e16a4f2536dda23104dbec16cdf5eb6',   // SHA-256 della password (minuscolo, senza spazi)
   indizio: 'Il tuo nome + i tuoi anni'
 };
@@ -150,23 +157,25 @@ const caso = (c) => ({d:7500,pal:['pal-c','pal-d','pal-b'][c.n-1],html:`<div cla
 const S = [
  {d:5500,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture, ${N}.</h2><p class="sub">Hai fatto i biglietti per tutti.<br>Stavolta tocca a noi.</p></div>`},
  {d:6000,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><p class="sub">Anni di saggezza. Quasi.<br>Abbiamo ripercorso il tuo anno.</p></div>`},
- {d:6500,pal:'pal-a',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Ottimo!</p><div class="big cy" data-count="30">0</div><h2 class="cy" style="font-size:22px">giornate a Piccola Capri</h2><p class="sub">Il tuo habitat naturale: cicale, ghiaccioli e musica dei vicini.</p></div>`},
- {d:7500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Il tuo momento più memorabile</p><h2 class="lime" style="font-size:22px">Pasqua: dalla cantina Carpineti alla casa al mare</h2><p class="sub" style="margin-top:18px">Dopo una degustazione generosa, il tragitto più sinuoso dell’anno. Guida: spericolata. Per fortuna siete arrivati interi.</p><span class="tag">Consiglio Wrapped: la prossima volta, un autista</span></div>`},
- {d:8500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Albachiara, Fregene</h2><p class="sub" style="margin:6px 0 20px">Lettini prenotati contro lettini sognati</p><div style="text-align:left"><b class="lime" style="font-family:var(--f-d);font-size:30px" data-count="32">0</b> <span class="sub">prenotati</span><div class="hb" style="--w:21%;background:var(--lime)"></div></div><div style="text-align:left;margin-top:22px"><b class="ro" style="font-family:var(--f-d);font-size:30px" data-count="150">0</b> <span class="sub">che avresti voluto</span><div class="hb" style="--w:100%;background:#ff8d84"></div></div></div>`},
+ {d:9500,pal:'pal-a',html:`<div class="z"><p class="sub" style="margin:0 0 6px">Ottimo!</p><div class="big cy" data-count="30">0</div><h2 class="cy" style="font-size:22px">giornate a Piccola Capri</h2><div class="loopv"><video data-loop muted loop playsinline preload="metadata" src="media/maraschino.mp4"></video></div><p class="sub">Sole, mare e aperitivi al Maraschino.</p></div>`},
+ {d:7500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Il tuo momento più memorabile</p><h2 class="lime" style="font-size:22px">Pasquetta: dalla cantina Carpineti alla casa al mare</h2><p class="sub" style="margin-top:18px">Dopo una degustazione generosa, il tragitto più sinuoso dell’anno. Guida: spericolata. Per fortuna sei arrivato intero.</p><span class="tag">Consiglio Wrapped: la prossima volta, un autista</span></div>`},
+ {d:8500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Albachiara, Fregene</h2><p class="sub" style="margin:6px 0 20px">Lettini prenotati vs lettini sognati</p><div style="text-align:left"><b class="lime" style="font-family:var(--f-d);font-size:30px" data-count="32">0</b> <span class="sub">prenotati</span><div class="hb" style="--w:21%;background:var(--lime)"></div></div><div style="text-align:left;margin-top:22px"><b class="ro" style="font-family:var(--f-d);font-size:30px" data-count="150">0</b> <span class="sub">che avresti voluto prenotare</span><div class="hb" style="--w:100%;background:#ff8d84"></div></div></div>`},
  {d:9500,pal:'pal-d',html:`<div class="z"><h2 class="lime" style="font-size:20px;text-align:left;margin-bottom:18px">Il tuo anno in 4 numeri</h2><div class="row"><b class="cy">1</b><span>partita IVA aperta</span></div><div class="row"><b class="lime">2</b><span>monti scalati</span></div><div class="row"><b class="ro">3</b><span>sveglie all’alba di cui ti sei pentito</span></div><div class="row"><b class="lilla">4</b><span>biglietti di auguri fatti per il gruppo</span></div></div>`},
  {d:6500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Il tuo tempo migliore</p><div class="big lime" style="font-size:clamp(64px,22vw,100px)">+<span data-count="100">0</span></div><h2 class="lime" style="font-size:22px">ore in coda per entrare ai locali</h2><p class="sub">Più di quattro giorni interi in fila, a guardare la schiena di qualcuno.</p></div>`},
  {d:0,video:true,src:'media/romantico.mp4',pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:19px;margin-bottom:14px">E per questo, invece, in coda non ti sei lamentato</h2><div class="cover v" data-vbox><span>Video da aggiungere</span></div><p class="sub" style="margin-top:12px">Romantico, live. Il tuo artista dell’anno (a modo tuo).</p></div>`},
  {d:6000,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 12px">Il tuo status</p><svg viewBox="0 0 200 200" width="180" style="display:block;margin:0 auto 14px"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e6ff5c"/><stop offset=".5" stop-color="#ff4b3e"/><stop offset="1" stop-color="#28e0d8"/></linearGradient></defs><g fill="url(#g)" stroke="#fff3" stroke-width="2"><circle cx="100" cy="55" r="38"/><circle cx="145" cy="100" r="38"/><circle cx="100" cy="145" r="38"/><circle cx="55" cy="100" r="38"/></g><circle cx="100" cy="100" r="22" fill="#121212"/></svg><h2 class="lime">${CFG.status}</h2><p class="sub">Sono tanti i casi umani. Tu li hai incontrati tutti.</p></div>`},
  {d:5500,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">Tra i tanti casi umani incontrati in Indonesia, 3 ti sono rimasti dentro.</h2><p class="sub">Partiamo dal podio.</p></div>`},
  caso(CFG.casi[0]), caso(CFG.casi[1]), caso(CFG.casi[2]),
- {d:0,audio:true,pal:'pal-dark',html:`<div class="z"><p class="sub" style="margin:0 0 14px">La colonna sonora del viaggio</p><div class="cover">♪</div><h2 class="lime" style="font-size:22px">${CFG.brano[0]}</h2><p class="sub">${CFG.brano[1]}</p><button class="btn g" data-play>▶ Ascolta</button><p class="ph" data-ph></p></div>`},
- {d:7000,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="text-align:left;font-size:20px">I tuoi compagni di viaggio più ascoltati</h2><div style="margin-top:14px;display:grid;gap:10px;text-align:left">${CFG.amici.map((a,i)=>`<div class="person"><div class="av" style="--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i]}">${i+1}</div><div><b style="font-family:var(--f-d);font-size:17px">${a[0]}</b><div style="font-size:12px;opacity:.75">${a[1]}</div></div></div>`).join('')}</div></div>`},
+ {d:0,audio:true,pal:'pal-dark',html:`<div class="z"><p class="sub" style="margin:0 0 14px">La colonna sonora dell’anno</p><div class="cover">♪</div><h2 class="lime" style="font-size:22px">${CFG.brano[0]}</h2><p class="sub">${CFG.brano[1]}</p><button class="btn g" data-play>▶ Ascolta</button><p class="ph" data-ph></p></div>`},
  {d:7500,pal:'pal-d',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Ah, un’ultima cosa</p><h2 class="lime" style="font-size:20px">${CFG.messaggio}</h2><p class="sub">${CFG.firma}</p></div>`},
+ {d:9500,pal:'pal-a',html:`<div class="z"><div class="big m lime" style="font-size:clamp(56px,18vw,80px);margin:0" data-count="${CFG.partecipanti.length}">0</div><h2 class="lime" style="font-size:19px">persone hanno fatto questo biglietto per te</h2><div class="chips">${CFG.partecipanti.map((p,i)=>`<span class="chip" style="--d:${(1.2+i*.22).toFixed(2)}s;--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i%5]}">${p}</span>`).join('')}</div></div>`},
  {d:6000,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">E ora… qualcuno vuole salutarti</h2><p class="sub">Direttamente dall’Indonesia.</p></div>`},
  {d:0,video:true,final:true,pal:'pal-dark',html:`<div class="z"><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div><div class="endcard" id="endcard">${rings}<div class="z"><div class="big m lime" style="font-size:clamp(44px,15vw,64px)">2026</div><h2 class="lilla">Buon compleanno, ${N}!</h2><p class="sub">Il momento di gloria è tuo.</p><button class="btn g" id="copy">Copia il link</button> <button class="btn" id="replay">Rivedi dall’inizio</button></div></div>`}
 ];
 
 const stage = document.getElementById('stage'), bars = document.getElementById('bars'), aud = document.getElementById('aud');
+const bgm = new Audio(); bgm.loop = true; bgm.volume = .5; if(CFG.musicaSottofondo) bgm.src = CFG.musicaSottofondo;
+const bgmOn = () => { if(!muted && CFG.musicaSottofondo) bgm.play().catch(()=>{}) };
 let cur = -1, t0 = 0, elapsed = 0, dur = 5000, paused = false, started = false, raf = 0, muted = false;
 const nodes = S.map((s,i)=>{
   const el = document.createElement('section'); el.className='scr';
@@ -181,7 +190,9 @@ function show(i){
   nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.remove('a'); if(k===i) requestAnimationFrame(()=>n.classList.add('a'))});
   [...bars.children].forEach((b,k)=>{b.classList.toggle('done',k<i); fills[k].style.width = k<i?'100%':'0'});
   const s=S[i], n=nodes[i];
+  if(s.video || (s.audio && CFG.audioPrincipale)) bgm.pause(); else if(started) bgmOn();
   dur = s.d || 8000;
+  n.querySelectorAll('video[data-loop]').forEach(v=>{ v.muted=true; v.currentTime=0; v.play().catch(()=>{}) });
   n.querySelectorAll('[data-count]').forEach(c=>countUp(c,+c.dataset.count));
   if(s.audio) setupAudio(n);
   if(s.video) setupVideo(n);
@@ -192,7 +203,7 @@ function stopMedia(){ aud.pause(); stage.querySelectorAll('video').forEach(v=>v.
 const curVid=()=>nodes[cur]&&nodes[cur].querySelector('video');
 function setupAudio(n){
   const btn=n.querySelector('[data-play]'), ph=n.querySelector('[data-ph]');
-  if(!CFG.audioPrincipale){ ph.textContent='(Audio da aggiungere: la schermata avanza da sola)'; btn.style.display='none'; dur=7000; return }
+  if(!CFG.audioPrincipale){ ph.textContent=''; btn.style.display='none'; dur=7000; return }
   aud.src=CFG.audioPrincipale; dur=Infinity;
   const play=()=>{ aud.play().catch(()=>{}); btn.textContent='❚❚ Pausa' };
   btn.onclick=()=>{ if(aud.paused) play(); else { aud.pause(); btn.textContent='▶ Ascolta' } };
@@ -215,7 +226,7 @@ function tick(now){
   }
   t0=now; raf=requestAnimationFrame(tick);
 }
-function showEnd(){ if(cur!==S.length-1) return; fills[cur].style.width='100%'; document.getElementById('endcard').classList.add('on'); stopMedia(); confetti() }
+function showEnd(){ if(cur!==S.length-1) return; fills[cur].style.width='100%'; document.getElementById('endcard').classList.add('on'); stopMedia(); bgmOn(); confetti() }
 function next(){ if(cur<S.length-1) show(cur+1) }
 function prev(){ show(Math.max(0,cur-1)) }
 
@@ -223,19 +234,19 @@ let down=0;
 const phone=document.getElementById('phone');
 phone.addEventListener('pointerdown',e=>{ if(e.target.closest('button,a')) return; down=performance.now(); paused=true; const v=curVid(); if(v&&!v.paused) v.pause() });
 phone.addEventListener('pointerup',e=>{ if(e.target.closest('button,a')||!down){paused=false;return} paused=false;
-  const v=curVid(); if(v&&!v.ended&&S[cur].video) v.play().catch(()=>{});
+  const v=curVid(); if(v&&!v.ended&&(S[cur].video||v.hasAttribute('data-loop'))) v.play().catch(()=>{});
   if(performance.now()-down<260){ const r=phone.getBoundingClientRect(); (e.clientX-r.left)<r.width*.33?prev():next() } down=0 });
 phone.addEventListener('pointercancel',()=>{paused=false;down=0});
 document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev() });
 document.getElementById('back').onclick=prev;
-document.getElementById('mute').onclick=function(){ muted=!muted; aud.muted=muted; const v=curVid(); if(v) v.muted=muted; this.textContent=muted?'🔇':'🔊' };
+document.getElementById('mute').onclick=function(){ muted=!muted; aud.muted=muted; bgm.muted=muted; if(!muted && !S[cur].video) bgmOn(); const v=curVid(); if(v&&!v.hasAttribute('data-loop')) v.muted=muted; this.textContent=muted?'🔇':'🔊' };
 document.getElementById('hint').textContent='Indizio: '+CFG.indizio;
 document.getElementById('pwf').addEventListener('submit',async e=>{
   e.preventDefault(); const err=document.getElementById('pwerr'), v=document.getElementById('pw').value.trim().toLowerCase();
   let ok=false;
   try{ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)); ok=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===CFG.passwordHash }catch(_){ err.textContent='Il browser non supporta il controllo. Apri la pagina da https.'; return }
   if(!ok){ err.textContent='Password sbagliata, riprova.'; return }
-  document.getElementById('start').classList.add('off'); started=true; show(0);
+  document.getElementById('start').classList.add('off'); started=true; show(0); bgmOn();
 });
 document.addEventListener('click',e=>{
   if(e.target.id==='replay') show(0);
