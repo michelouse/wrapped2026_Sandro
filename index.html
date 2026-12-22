@@ -45,7 +45,7 @@ body{display:flex;align-items:center;justify-content:center}
 .pal-d{--c1:#7ed957;--c2:#1c6b4a;--c3:#28e0d8;--c4:#6b4eff}
 .pal-dark .bg b{opacity:.25}
 .rings{position:absolute;left:50%;width:150%;aspect-ratio:1;transform:translateX(-50%);z-index:1;pointer-events:none}
-.rings.t{top:-95%}.rings.b{bottom:-95%}
+.rings.t{top:0;transform:translate(-50%,-78%)}.rings.b{bottom:0;transform:translate(-50%,78%)}
 .rings i{position:absolute;inset:0;border-radius:50%;border:16px solid var(--viola);filter:blur(5px);animation:ring 3.2s ease-in-out infinite alternate}
 .rings i:nth-child(2){inset:7%;border-color:var(--verde);animation-delay:-.6s}
 .rings i:nth-child(3){inset:14%;border-color:var(--lilla);animation-delay:-1.2s}
@@ -86,7 +86,7 @@ h2{font-size:clamp(22px,6.4vw,30px)}
 #fx{position:absolute;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
 .ph{font-size:11px;opacity:.55;margin-top:10px}
 .foto{width:min(66vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin:0 auto;display:grid;place-items:center;background:linear-gradient(135deg,#ffffff22,#ffffff0d);border:2px dashed #ffffff55;font-size:13px;opacity:1}
-img.foto{border:0;box-shadow:0 20px 50px #0008}
+img.foto{object-position:50% 22%;border:0;box-shadow:0 20px 50px #0008}
 .hb{height:44px;border-radius:8px;width:0;margin-top:8px;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .5s}
 .scr.a .hb{width:var(--w)}
 .row{display:flex;align-items:center;gap:16px;text-align:left;padding:10px 0;border-bottom:1px solid #ffffff1f}
@@ -97,6 +97,9 @@ img.foto{border:0;box-shadow:0 20px 50px #0008}
 .scr.a .chip{animation:up .5s var(--d) forwards}
 .loopv{height:min(30vh,250px);aspect-ratio:3/4;margin:14px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px #0008}
 .loopv video{width:100%;height:100%;object-fit:cover;display:block}
+.foto.sq{aspect-ratio:1;width:min(62vw,250px);border-radius:8px;object-position:center}
+.foto.r{border-radius:50%;aspect-ratio:1;width:min(56vw,230px)}
+.loopv.big{height:min(52vh,420px);margin-top:12px}
 .endcard{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:var(--ink)}
 .endcard.on{display:flex}
 </style>
@@ -143,6 +146,8 @@ const CFG = {
   messaggio: 'Quest’anno hai fatto i biglietti più belli e strutturati per tutti noi. Stavolta il biglietto è per te.',
   firma: 'Il tuo gruppo',
   partecipanti: ['Emi','Marco','Valeria','Michi','Giulia','Chiara','Fefotti','Andrea Fuselli','Sofia','Andrea Bollici','Chiara','Andrea Sici','Simone Di Paolo','Elisa','Ludovica Dionisi'],
+  foto: { vulcani:'media/vulcani.jpg', weroad:'media/weroad.jpg', gerardina:'media/gerardina.jpg' },   // es. 'media/vulcani.jpg'
+  videoVictor: 'media/saluto.mp4',
   passwordHash: '0908593f10eb774f68ac5b99f5e8f5a43e16a4f2536dda23104dbec16cdf5eb6',   // SHA-256 della password (minuscolo, senza spazi)
   indizio: 'Il tuo nome + i tuoi anni'
 };
@@ -151,26 +156,31 @@ const N = CFG.nome;
 const bg = (p) => `<div class="bg ${p}"><b></b><b></b><b></b><b></b></div>`;
 const rings = `<div class="rings t"><i></i><i></i><i></i><i></i></div><div class="rings b"><i></i><i></i><i></i><i></i></div>`;
 const li = (arr,cls='') => `<ul class="list ${cls}">${arr.map((a,i)=>`<li><span>${i+1}</span><div>${a[0]}${a[1]?`<small>${a[1]}</small>`:''}</div></li>`).join('')}</ul>`;
-const foto = (src) => src ? `<img class="foto" src="${src}" alt="">` : `<div class="foto ph">Foto da aggiungere</div>`;
+const foto = (src,c='') => src ? `<img class="foto ${c}" src="${src}" alt="">` : `<div class="foto ph ${c}">Foto da aggiungere</div>`;
 const caso = (c) => ({d:7500,pal:['pal-c','pal-d','pal-b'][c.n-1],html:`<div class="z">${foto(c.foto)}<p class="sub lime" style="margin:16px 0 2px;font-weight:700">N. ${c.n}</p><h2 class="lime" style="font-size:22px">${c.titolo}</h2><p class="sub">${c.desc}</p></div>`});
 
 const S = [
- {d:5500,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture, ${N}.</h2><p class="sub">Hai fatto i biglietti per tutti.<br>Stavolta tocca a noi.</p></div>`},
- {d:6000,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><p class="sub">Anni di saggezza. Quasi.<br>Abbiamo ripercorso il tuo anno.</p></div>`},
- {d:9500,pal:'pal-a',html:`<div class="z"><p class="sub" style="margin:0 0 6px">Ottimo!</p><div class="big cy" data-count="30">0</div><h2 class="cy" style="font-size:22px">giornate a Piccola Capri</h2><div class="loopv"><video data-loop muted loop playsinline preload="metadata" src="media/maraschino.mp4"></video></div><p class="sub">Sole, mare e aperitivi al Maraschino.</p></div>`},
- {d:7500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Il tuo momento più memorabile</p><h2 class="lime" style="font-size:22px">Pasquetta: dalla cantina Carpineti alla casa al mare</h2><p class="sub" style="margin-top:18px">Dopo una degustazione generosa, il tragitto più sinuoso dell’anno. Guida: spericolata. Per fortuna sei arrivato intero.</p><span class="tag">Consiglio Wrapped: la prossima volta, un autista</span></div>`},
- {d:8500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Albachiara, Fregene</h2><p class="sub" style="margin:6px 0 20px">Lettini prenotati vs lettini sognati</p><div style="text-align:left"><b class="lime" style="font-family:var(--f-d);font-size:30px" data-count="32">0</b> <span class="sub">prenotati</span><div class="hb" style="--w:21%;background:var(--lime)"></div></div><div style="text-align:left;margin-top:22px"><b class="ro" style="font-family:var(--f-d);font-size:30px" data-count="150">0</b> <span class="sub">che avresti voluto prenotare</span><div class="hb" style="--w:100%;background:#ff8d84"></div></div></div>`},
- {d:9500,pal:'pal-d',html:`<div class="z"><h2 class="lime" style="font-size:20px;text-align:left;margin-bottom:18px">Il tuo anno in 4 numeri</h2><div class="row"><b class="cy">1</b><span>partita IVA aperta</span></div><div class="row"><b class="lime">2</b><span>monti scalati</span></div><div class="row"><b class="ro">3</b><span>sveglie all’alba di cui ti sei pentito</span></div><div class="row"><b class="lilla">4</b><span>biglietti di auguri fatti per il gruppo</span></div></div>`},
- {d:6500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Il tuo tempo migliore</p><div class="big lime" style="font-size:clamp(64px,22vw,100px)">+<span data-count="100">0</span></div><h2 class="lime" style="font-size:22px">ore in coda per entrare ai locali</h2><p class="sub">Più di quattro giorni interi in fila, a guardare la schiena di qualcuno.</p></div>`},
- {d:0,video:true,src:'media/romantico.mp4',pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:19px;margin-bottom:14px">E per questo, invece, in coda non ti sei lamentato</h2><div class="cover v" data-vbox><span>Video da aggiungere</span></div><p class="sub" style="margin-top:12px">Romantico, live. Il tuo artista dell’anno (a modo tuo).</p></div>`},
- {d:6000,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 12px">Il tuo status</p><svg viewBox="0 0 200 200" width="180" style="display:block;margin:0 auto 14px"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e6ff5c"/><stop offset=".5" stop-color="#ff4b3e"/><stop offset="1" stop-color="#28e0d8"/></linearGradient></defs><g fill="url(#g)" stroke="#fff3" stroke-width="2"><circle cx="100" cy="55" r="38"/><circle cx="145" cy="100" r="38"/><circle cx="100" cy="145" r="38"/><circle cx="55" cy="100" r="38"/></g><circle cx="100" cy="100" r="22" fill="#121212"/></svg><h2 class="lime">${CFG.status}</h2><p class="sub">Sono tanti i casi umani. Tu li hai incontrati tutti.</p></div>`},
- {d:5500,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">Tra i tanti casi umani incontrati in Indonesia, 3 ti sono rimasti dentro.</h2><p class="sub">Partiamo dal podio.</p></div>`},
- caso(CFG.casi[0]), caso(CFG.casi[1]), caso(CFG.casi[2]),
- {d:0,audio:true,pal:'pal-dark',html:`<div class="z"><p class="sub" style="margin:0 0 14px">La colonna sonora dell’anno</p><div class="cover">♪</div><h2 class="lime" style="font-size:22px">${CFG.brano[0]}</h2><p class="sub">${CFG.brano[1]}</p><button class="btn g" data-play>▶ Ascolta</button><p class="ph" data-ph></p></div>`},
- {d:7500,pal:'pal-d',html:`<div class="z"><p class="sub" style="margin:0 0 10px">Ah, un’ultima cosa</p><h2 class="lime" style="font-size:20px">${CFG.messaggio}</h2><p class="sub">${CFG.firma}</p></div>`},
- {d:9500,pal:'pal-a',html:`<div class="z"><div class="big m lime" style="font-size:clamp(56px,18vw,80px);margin:0" data-count="${CFG.partecipanti.length}">0</div><h2 class="lime" style="font-size:19px">persone hanno fatto questo biglietto per te</h2><div class="chips">${CFG.partecipanti.map((p,i)=>`<span class="chip" style="--d:${(1.2+i*.22).toFixed(2)}s;--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i%5]}">${p}</span>`).join('')}</div></div>`},
- {d:6000,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">E ora… qualcuno vuole salutarti</h2><p class="sub">Direttamente dall’Indonesia.</p></div>`},
- {d:0,video:true,final:true,pal:'pal-dark',html:`<div class="z"><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div><div class="endcard" id="endcard">${rings}<div class="z"><div class="big m lime" style="font-size:clamp(44px,15vw,64px)">2026</div><h2 class="lilla">Buon compleanno, ${N}!</h2><p class="sub">Il momento di gloria è tuo.</p><button class="btn g" id="copy">Copia il link</button> <button class="btn" id="replay">Rivedi dall’inizio</button></div></div>`}
+ /* 1 */ {d:5000,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture.</h2></div>`},
+ /* 2 */ {d:6500,pal:'pal-a',html:`<div class="z"><div class="big cy" data-count="4">0</div><h2 class="cy" style="font-size:20px">persone hanno ricevuto il loro biglietto di auguri</h2><p class="sub">Ora tocca a te!</p></div>`},
+ /* 3 */ {d:6500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><h2 class="lilla" style="font-size:20px">anni</h2><p class="sub">Abbiamo ripercorso i momenti salienti dell’anno.</p></div>`},
+ /* 4 */ {d:5500,pal:'pal-a',html:`<div class="z"><h2 class="lime">Hai fatto un sacco di cose quest’anno.</h2><p class="sub">Abbiamo fatto due conti.</p></div>`},
+ /* 5 */ {d:7500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Malissimo!</p><div class="big m ro" data-count="21116">0</div><h2 class="ro" style="font-size:22px">minuti di ritardo</h2><p class="sub">Fai parte del top 1% del gruppo e hai rotto le palle!</p></div>`},
+ /* 6 */ {d:5500,pal:'pal-d',html:`<div class="z"><h2 class="lime">Hai esplorato tanti luoghi.</h2><p class="sub">Deve essere stata una faticaccia.</p></div>`},
+ /* 7 */ {d:9500,pal:'pal-a',html:`<div class="z"><h2 class="lime" style="font-size:24px">Il Maraschino</h2><div class="loopv big"><video data-loop muted loop playsinline preload="metadata" src="media/maraschino.mp4"></video></div></div>`},
+ /* 8 */ {d:6500,pal:'pal-c',html:`<div class="z">${foto(CFG.foto.vulcani)}<h2 class="lime" style="font-size:22px;margin-top:16px">Vulcani indonesiani</h2></div>`},
+ /* 9 */ {d:0,video:true,src:'media/romantico.mp4',pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:22px;margin-bottom:14px">I live di Romantico</h2><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div>`},
+ /* 10 */ {d:5500,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Il luogo più desiderato però è stato uno…</h2></div>`},
+ /* 11 */ {d:7000,pal:'pal-b',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Albachiara, Fregene</p><div class="big lime" data-count="150">0</div><h2 class="lime" style="font-size:20px">volte hai ricevuto un no per i lettini</h2></div>`},
+ /* 12 */ {d:6000,pal:'pal-d',html:`<div class="z"><h2 class="lime">È stato un anno pieno di incontri.</h2><p class="sub">Per qualcuno saresti potuto essere l’anima gemella…</p></div>`},
+ /* 13 */ {d:6500,pal:'pal-a',html:`<div class="z">${foto(CFG.foto.weroad)}<h2 class="lime" style="font-size:22px;margin-top:16px">WeRoad ti dice qualcosa?</h2></div>`},
+ /* 14 */ {d:6500,pal:'pal-b',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Hai ascoltato</p><div class="big lilla" data-count="306">0</div><h2 class="lilla" style="font-size:22px">artisti</h2><p class="sub">Ecco chi si è guadagnato il primo posto.</p></div>`},
+ /* 15 */ {d:7500,pal:'pal-b',html:`<div class="z">${foto(CFG.foto.gerardina,'sq')}<p class="sub lime" style="margin:16px 0 2px;font-weight:700">N. 1</p><h2 class="lime" style="font-size:24px">Gerardina Trovato</h2><p class="sub">Gechi e vampiri</p></div>`},
+ /* 16 */ {d:6500,pal:'pal-dark',html:`<div class="z"><div class="big m lilla" data-count="678">0</div><h2 class="lilla" style="font-size:20px">persone ti hanno tenuto compagnia</h2><p class="sub">Ma una le ha superate tutte…</p></div>`},
+ /* 17 */ {d:7000,pal:'pal-a',html:`<div class="z"><div class="big m cy" data-count="35000">0</div><h2 class="cy" style="font-size:20px">sono i minuti passati al telefono con Victor</h2></div>`},
+ /* 18 */ {d:5000,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Siamo giunti alla fine.</h2></div>`},
+ /* 19 */ {d:9000,pal:'pal-c',html:`<div class="z"><h2 class="lime" style="font-size:26px">Tanti auguri ${N}!</h2><p class="sub" style="margin-top:18px">Da</p><div class="chips">${CFG.partecipanti.map((p,i)=>`<span class="chip" style="--d:${(.6+i*.16).toFixed(2)}s;--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i%5]}">${p}</span>`).join('')}</div></div>`},
+ /* 20 */ {d:6000,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">Ah, un’ultima cosa…</h2><p class="sub">Qualcuno vuole salutarti…</p></div>`},
+ /* 21 */ {d:0,video:true,final:true,src:CFG.videoVictor,pal:'pal-dark',html:`<div class="z"><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div><div class="endcard" id="endcard">${rings}<div class="z"><div class="big m lime" style="font-size:clamp(44px,15vw,64px)">2026</div><h2 class="lilla">Buon compleanno, ${N}!</h2><p class="sub">Il momento di gloria è tuo.</p><button class="btn g" id="copy">Copia il link</button> <button class="btn" id="replay">Rivedi dall’inizio</button></div></div>`}
 ];
 
 const stage = document.getElementById('stage'), bars = document.getElementById('bars'), aud = document.getElementById('aud');
