@@ -100,6 +100,18 @@ img.foto{object-position:50% 22%;border:0;box-shadow:0 20px 50px #0008}
 .foto.sq{aspect-ratio:1;width:min(62vw,250px);border-radius:8px;object-position:center}
 .foto.r{border-radius:50%;aspect-ratio:1;width:min(56vw,230px)}
 .loopv.big{height:min(52vh,420px);margin-top:12px}
+#phone{touch-action:none}
+.bars{display:none}
+.scr{transform:translateY(7%);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.scr.past{transform:translateY(-7%)}
+.scr.on{transform:none;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.prog{position:absolute;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));height:3px;border-radius:2px;background:#ffffff30;z-index:20;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.nextbtn{position:absolute;left:14px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:21;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#fff;font:600 11px var(--f-b);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}
+.nextbtn.on{opacity:1;visibility:visible}
+.nextbtn.on svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.nextbtn:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
 .endcard{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:var(--ink)}
 .endcard.on{display:flex}
 </style>
@@ -108,7 +120,7 @@ img.foto{object-position:50% 22%;border:0;box-shadow:0 20px 50px #0008}
   <div id="start">
     <svg class="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#7ed957"/><path d="M5.5 9c4.5-1.2 9-.8 13 1.4M6.2 12.4c3.7-.9 7.2-.5 10.5 1.3M7 15.6c3-.6 5.6-.3 8 1" stroke="#121212" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>
     <h1 style="font-size:26px">Il Wrapped di <span class="lime">Sandro</span> è pronto</h1>
-    <p class="sub">Per la migliore esperienza, alza il volume.</p>
+    <p class="sub">Per la migliore esperienza, alza il volume.<br>Scorri verso l’alto per andare avanti.</p>
     <form id="pwf" style="display:grid;gap:10px;width:100%;max-width:280px" autocomplete="off">
       <label for="pw" class="sub" style="margin:0">Inserisci la password per aprire il biglietto</label>
       <input id="pw" type="password" autocomplete="off" style="padding:12px 16px;border-radius:99px;border:2px solid #ffffff40;background:#1c1c1c;color:#fff;font:500 16px var(--f-b);text-align:center">
@@ -121,6 +133,8 @@ img.foto{object-position:50% 22%;border:0;box-shadow:0 20px 50px #0008}
   <div class="top"><button id="back" aria-label="Schermata precedente">←</button><svg class="logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.5 9c4.5-1.2 9-.8 13 1.4M6.2 12.4c3.7-.9 7.2-.5 10.5 1.3M7 15.6c3-.6 5.6-.3 8 1" stroke="#121212" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg><button id="mute" aria-label="Audio on/off">🔊</button></div>
   <div id="stage"></div>
   <canvas id="fx"></canvas>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <button class="nextbtn" id="nextbtn" aria-label="Avanti">Avanti<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12 17V7M7.5 11.5L12 7l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <audio id="aud" preload="auto"></audio>
 </div>
 
@@ -145,7 +159,7 @@ const CFG = {
   amici: [['Compagno 1','Il più puntuale'],['Compagno 2','Il più affamato'],['Compagno 3','Il più stonato'],['Compagno 4','Il più fotografo'],['Compagno 5','Il più dormiglione']],
   messaggio: 'Quest’anno hai fatto i biglietti più belli e strutturati per tutti noi. Stavolta il biglietto è per te.',
   firma: 'Il tuo gruppo',
-  partecipanti: ['Emi','Marco','Valeria','Michi','Giulia','Chiara','Fefotti','Andrea Fuselli','Sofia','Andrea Bollici','Chiara','Andrea Sici','Simone Di Paolo','Elisa','Ludovica Dionisi'],
+  partecipanti: ['Valeria','Chiara','Federica','Giulia','Michele','Marco','Emiliano'],
   foto: { vulcani:'media/vulcani.jpg', weroad:'media/weroad.jpg', gerardina:'media/gerardina.jpg' },   // es. 'media/vulcani.jpg'
   videoVictor: 'media/saluto.mp4',
   passwordHash: '0908593f10eb774f68ac5b99f5e8f5a43e16a4f2536dda23104dbec16cdf5eb6',   // SHA-256 della password (minuscolo, senza spazi)
@@ -162,31 +176,33 @@ const caso = (c) => ({d:7500,pal:['pal-c','pal-d','pal-b'][c.n-1],html:`<div cla
 const S = [
  /* 1 */ {d:5000,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture.</h2></div>`},
  /* 2 */ {d:6500,pal:'pal-a',html:`<div class="z"><div class="big cy" data-count="4">0</div><h2 class="cy" style="font-size:20px">persone hanno ricevuto il loro biglietto di auguri</h2><p class="sub">Ora tocca a te!</p></div>`},
- /* 3 */ {d:6500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><h2 class="lilla" style="font-size:20px">anni</h2><p class="sub">Abbiamo ripercorso i momenti salienti dell’anno.</p></div>`},
- /* 4 */ {d:5500,pal:'pal-a',html:`<div class="z"><h2 class="lime">Hai fatto un sacco di cose quest’anno.</h2><p class="sub">Abbiamo fatto due conti.</p></div>`},
+ /* 3 */ {d:6500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><h2 class="lilla" style="font-size:20px">anni</h2><p class="sub">Abbiamo ripercorso i momenti salienti dell’anno</p></div>`},
+ /* 4 */ {d:5500,pal:'pal-a',html:`<div class="z"><h2 class="lime">Hai fatto un sacco di cose quest’anno</h2><p class="sub">Abbiamo fatto due conti</p></div>`},
  /* 5 */ {d:7500,pal:'pal-c',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Malissimo!</p><div class="big m ro" data-count="21116">0</div><h2 class="ro" style="font-size:22px">minuti di ritardo</h2><p class="sub">Fai parte del top 1% del gruppo e hai rotto le palle!</p></div>`},
- /* 6 */ {d:5500,pal:'pal-d',html:`<div class="z"><h2 class="lime">Hai esplorato tanti luoghi.</h2><p class="sub">Deve essere stata una faticaccia.</p></div>`},
+ /* 6 */ {d:5500,pal:'pal-d',html:`<div class="z"><h2 class="lime">Hai esplorato tanti luoghi</h2><p class="sub">Deve essere stata una faticaccia</p></div>`},
  /* 7 */ {d:9500,pal:'pal-a',html:`<div class="z"><h2 class="lime" style="font-size:24px">Il Maraschino</h2><div class="loopv big"><video data-loop muted loop playsinline preload="metadata" src="media/maraschino.mp4"></video></div></div>`},
  /* 8 */ {d:6500,pal:'pal-c',html:`<div class="z">${foto(CFG.foto.vulcani)}<h2 class="lime" style="font-size:22px;margin-top:16px">Vulcani indonesiani</h2></div>`},
  /* 9 */ {d:0,video:true,src:'media/romantico.mp4',pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:22px;margin-bottom:14px">I live di Romantico</h2><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div>`},
  /* 10 */ {d:5500,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Il luogo più desiderato però è stato uno…</h2></div>`},
- /* 11 */ {d:7000,pal:'pal-b',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Albachiara, Fregene</p><div class="big lime" data-count="150">0</div><h2 class="lime" style="font-size:20px">volte hai ricevuto un no per i lettini</h2></div>`},
+ /* 11 */ {d:7000,pal:'pal-b',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Albachiara, Fregene</p><div class="big lime" data-count="150">0</div><h2 class="lime" style="font-size:20px">le volte che hai ricevuto un NO per i lettini</h2></div>`},
  /* 12 */ {d:6000,pal:'pal-d',html:`<div class="z"><h2 class="lime">È stato un anno pieno di incontri.</h2><p class="sub">Per qualcuno saresti potuto essere l’anima gemella…</p></div>`},
  /* 13 */ {d:6500,pal:'pal-a',html:`<div class="z">${foto(CFG.foto.weroad)}<h2 class="lime" style="font-size:22px;margin-top:16px">WeRoad ti dice qualcosa?</h2></div>`},
- /* 14 */ {d:6500,pal:'pal-b',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Hai ascoltato</p><div class="big lilla" data-count="306">0</div><h2 class="lilla" style="font-size:22px">artisti</h2><p class="sub">Ecco chi si è guadagnato il primo posto.</p></div>`},
+ /* 14 */ {d:6500,pal:'pal-b',html:`<div class="z"><p class="sub" style="margin:0 0 8px">Hai ascoltato</p><div class="big lilla" data-count="306">0</div><h2 class="lilla" style="font-size:22px">artisti</h2><p class="sub">Ecco chi si è guadagnato il primo posto</p></div>`},
  /* 15 */ {d:7500,pal:'pal-b',html:`<div class="z">${foto(CFG.foto.gerardina,'sq')}<p class="sub lime" style="margin:16px 0 2px;font-weight:700">N. 1</p><h2 class="lime" style="font-size:24px">Gerardina Trovato</h2><p class="sub">Gechi e vampiri</p></div>`},
  /* 16 */ {d:6500,pal:'pal-dark',html:`<div class="z"><div class="big m lilla" data-count="678">0</div><h2 class="lilla" style="font-size:20px">persone ti hanno tenuto compagnia</h2><p class="sub">Ma una le ha superate tutte…</p></div>`},
  /* 17 */ {d:7000,pal:'pal-a',html:`<div class="z"><div class="big m cy" data-count="35000">0</div><h2 class="cy" style="font-size:20px">sono i minuti passati al telefono con Victor</h2></div>`},
  /* 18 */ {d:5000,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Siamo giunti alla fine.</h2></div>`},
- /* 19 */ {d:9000,pal:'pal-c',html:`<div class="z"><h2 class="lime" style="font-size:26px">Tanti auguri ${N}!</h2><p class="sub" style="margin-top:18px">Da</p><div class="chips">${CFG.partecipanti.map((p,i)=>`<span class="chip" style="--d:${(.6+i*.16).toFixed(2)}s;--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i%5]}">${p}</span>`).join('')}</div></div>`},
+ /* 19 */ {d:8500,pal:'pal-c',html:`<div class="z"><h2 class="lime" style="font-size:26px">Tanti auguri ${N}!</h2><div class="chips">${CFG.partecipanti.map((p,i)=>`<span class="chip" style="--d:${(.8+i*.25).toFixed(2)}s;--c:${['#e6ff5c','#28e0d8','#ff8d84','#b9a8ff','#7ed957'][i%5]}">${p}</span>`).join('')}</div></div>`},
  /* 20 */ {d:6000,pal:'pal-dark',html:`<div class="z"><h2 class="lilla">Ah, un’ultima cosa…</h2><p class="sub">Qualcuno vuole salutarti…</p></div>`},
- /* 21 */ {d:0,video:true,final:true,src:CFG.videoVictor,pal:'pal-dark',html:`<div class="z"><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div><div class="endcard" id="endcard">${rings}<div class="z"><div class="big m lime" style="font-size:clamp(44px,15vw,64px)">2026</div><h2 class="lilla">Buon compleanno, ${N}!</h2><p class="sub">Il momento di gloria è tuo.</p><button class="btn g" id="copy">Copia il link</button> <button class="btn" id="replay">Rivedi dall’inizio</button></div></div>`}
+ /* 21 */ {d:0,video:true,final:true,src:CFG.videoVictor,pal:'pal-dark',html:`<div class="z"><div class="cover v" data-vbox><span>Video da aggiungere</span></div></div><div class="endcard" id="endcard">${rings}<div class="z"><div class="big m lime" style="font-size:clamp(44px,15vw,64px)">2026</div><h2 class="lilla">Buon compleanno, ${N}!</h2><button class="btn g" id="copy">Copia il link</button> <button class="btn" id="replay">Rivedi dall’inizio</button></div></div>`}
 ];
 
 const stage = document.getElementById('stage'), bars = document.getElementById('bars'), aud = document.getElementById('aud');
 const bgm = new Audio(); bgm.loop = true; bgm.volume = .5; if(CFG.musicaSottofondo) bgm.src = CFG.musicaSottofondo;
 const bgmOn = () => { if(!muted && CFG.musicaSottofondo) bgm.play().catch(()=>{}) };
-let cur = -1, t0 = 0, elapsed = 0, dur = 5000, paused = false, started = false, raf = 0, muted = false;
+let cur = -1, t0 = 0, elapsed = 0, dur = 5000, ready = false, started = false, raf = 0, muted = false;
+const prog = document.getElementById('prog'), nextbtn = document.getElementById('nextbtn');
+function setReady(b){ ready=b; nextbtn.classList.toggle('on', b && cur<S.length-1) }
 const nodes = S.map((s,i)=>{
   const el = document.createElement('section'); el.className='scr';
   el.innerHTML = (s.sun?'<div class="sun"></div>':bg(s.pal||'pal-a')) + s.html; stage.appendChild(el);
@@ -196,9 +212,8 @@ const fills = [...bars.children].map(b=>b.firstChild);
 
 function show(i){
   if(i<0) i=0; if(i>=S.length){ i=S.length-1; }
-  stopMedia(); document.getElementById('endcard')?.classList.remove('on'); cur=i; elapsed=0; t0=performance.now();
-  nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.remove('a'); if(k===i) requestAnimationFrame(()=>n.classList.add('a'))});
-  [...bars.children].forEach((b,k)=>{b.classList.toggle('done',k<i); fills[k].style.width = k<i?'100%':'0'});
+  stopMedia(); document.getElementById('endcard')?.classList.remove('on'); cur=i; elapsed=0; t0=performance.now(); prog.style.width='0'; setReady(false);
+  nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('past',k<i);n.classList.remove('a'); if(k===i) requestAnimationFrame(()=>n.classList.add('a'))});
   const s=S[i], n=nodes[i];
   if(s.video || (s.audio && CFG.audioPrincipale)) bgm.pause(); else if(started) bgmOn();
   dur = s.d || 8000;
@@ -217,38 +232,39 @@ function setupAudio(n){
   aud.src=CFG.audioPrincipale; dur=Infinity;
   const play=()=>{ aud.play().catch(()=>{}); btn.textContent='❚❚ Pausa' };
   btn.onclick=()=>{ if(aud.paused) play(); else { aud.pause(); btn.textContent='▶ Ascolta' } };
-  aud.onended=()=>next(); if(!muted) play();
+  aud.onended=()=>setReady(true); if(!muted) play();
 }
 function setupVideo(n){
   const box=n.querySelector('[data-vbox]');
   const src=S[cur].src||CFG.video, fin=!!S[cur].final;
   if(!src){ dur=fin?Infinity:6000; box.innerHTML='<span>Video da aggiungere</span>'; if(fin) setTimeout(showEnd,6000); return }
   box.style.border='0'; box.innerHTML=`<video src="${src}" playsinline ${muted?'muted':''}></video>`;
-  const v=box.firstChild; dur=Infinity; v.onended=fin?showEnd:next; v.play().catch(()=>{ dur=8000 });
+  const v=box.firstChild; dur=Infinity; v.onended=fin?showEnd:()=>setReady(true); v.play().catch(()=>{ dur=8000 });
 }
 function tick(now){
-  if(started && !paused && cur>=0 && isFinite(dur)){
-    elapsed += now-t0; fills[cur].style.width = Math.min(100,elapsed/dur*100)+'%';
-    if(elapsed>=dur){ t0=now; next(); }
-  } else if(started && !paused && cur>=0){
-    const m = S[cur].video ? curVid() : aud;
-    if(m && m.duration) fills[cur].style.width=(m.currentTime/m.duration*100)+'%';
+  if(started && cur>=0){
+    let p=0;
+    if(isFinite(dur)){ elapsed=Math.min(dur,elapsed+(now-t0)); p=elapsed/dur }
+    else { const m=S[cur].video?curVid():aud; if(m && m.duration) p=m.currentTime/m.duration }
+    prog.style.width=Math.min(100,p*100)+'%';
+    if(p>=1 && !ready) setReady(true);
   }
   t0=now; raf=requestAnimationFrame(tick);
 }
-function showEnd(){ if(cur!==S.length-1) return; fills[cur].style.width='100%'; document.getElementById('endcard').classList.add('on'); stopMedia(); bgmOn(); confetti() }
+function showEnd(){ if(cur!==S.length-1) return; prog.style.width='100%'; setReady(false); document.getElementById('endcard').classList.add('on'); stopMedia(); bgmOn(); confetti() }
 function next(){ if(cur<S.length-1) show(cur+1) }
 function prev(){ show(Math.max(0,cur-1)) }
 
-let down=0;
 const phone=document.getElementById('phone');
-phone.addEventListener('pointerdown',e=>{ if(e.target.closest('button,a')) return; down=performance.now(); paused=true; const v=curVid(); if(v&&!v.paused) v.pause() });
-phone.addEventListener('pointerup',e=>{ if(e.target.closest('button,a')||!down){paused=false;return} paused=false;
-  const v=curVid(); if(v&&!v.ended&&(S[cur].video||v.hasAttribute('data-loop'))) v.play().catch(()=>{});
-  if(performance.now()-down<260){ const r=phone.getBoundingClientRect(); (e.clientX-r.left)<r.width*.33?prev():next() } down=0 });
-phone.addEventListener('pointercancel',()=>{paused=false;down=0});
-document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev() });
-document.getElementById('back').onclick=prev;
+let lock=0, sy=0, sx=0, tracking=false;
+function go(d){ const n=performance.now(); if(!started || n-lock<500) return; lock=n; d>0?next():prev() }
+phone.addEventListener('pointerdown',e=>{ if(!started || e.target.closest('button,a,input')) return; sy=e.clientY; sx=e.clientX; tracking=true });
+phone.addEventListener('pointerup',e=>{ if(!tracking) return; tracking=false; const dy=e.clientY-sy, dx=e.clientX-sx; if(Math.abs(dy)>45 && Math.abs(dy)>Math.abs(dx)*1.2) go(dy<0?1:-1) });
+phone.addEventListener('pointercancel',()=>{tracking=false});
+phone.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>25) go(e.deltaY>0?1:-1) },{passive:true});
+document.addEventListener('keydown',e=>{ if(!started) return; if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(1) } if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); go(-1) } });
+nextbtn.onclick=()=>go(1);
+document.getElementById('back').onclick=()=>go(-1);
 document.getElementById('mute').onclick=function(){ muted=!muted; aud.muted=muted; bgm.muted=muted; if(!muted && !S[cur].video) bgmOn(); const v=curVid(); if(v&&!v.hasAttribute('data-loop')) v.muted=muted; this.textContent=muted?'🔇':'🔊' };
 document.getElementById('hint').textContent='Indizio: '+CFG.indizio;
 document.getElementById('pwf').addEventListener('submit',async e=>{
