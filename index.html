@@ -115,6 +115,10 @@ img.foto{object-position:50% 22%;border:0;box-shadow:0 20px 50px #0008}
 .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:12px 18px;border:0;border-radius:99px;background:#fff;color:#121212;font:700 14px var(--f-b);cursor:pointer}
 .verr{position:absolute;inset:0;display:grid;place-items:center;padding:16px;font-size:14px}
 .cover.v video{background:#000}
+.swipehint{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 15px var(--f-b);opacity:0;pointer-events:none}
+.scr.a .swipehint{animation:hintin .6s 1.4s forwards}
+.scr.a .swipehint svg{animation:nudge 1.5s ease-in-out 2s infinite}
+@keyframes hintin{to{opacity:1}}
 .endcard{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:var(--ink)}
 .endcard.on{display:flex}
 </style>
@@ -177,7 +181,7 @@ const foto = (src,c='') => src ? `<img class="foto ${c}" src="${src}" alt="">` :
 const caso = (c) => ({d:7500,pal:['pal-c','pal-d','pal-b'][c.n-1],html:`<div class="z">${foto(c.foto)}<p class="sub lime" style="margin:16px 0 2px;font-weight:700">N. ${c.n}</p><h2 class="lime" style="font-size:22px">${c.titolo}</h2><p class="sub">${c.desc}</p></div>`});
 
 const S = [
- /* 1 */ {d:5000,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture.</h2></div>`},
+ /* 1 */ {d:5000,pal:'pal-dark',html:`${rings}<div class="z"><h2 class="lilla">Allaccia le cinture.</h2></div><div class="swipehint" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 15l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg><span>Swipe up per continuare</span></div>`},
  /* 2 */ {d:6500,pal:'pal-a',html:`<div class="z"><div class="big cy" data-count="4">0</div><h2 class="cy" style="font-size:20px">persone hanno ricevuto il loro biglietto di auguri</h2><p class="sub">Ora tocca a te!</p></div>`},
  /* 3 */ {d:6500,pal:'pal-b',html:`<div class="z"><h2 class="lilla" style="font-size:20px">Quest’anno compi</h2><div class="big lilla" data-count="${CFG.eta}">0</div><h2 class="lilla" style="font-size:20px">anni</h2><p class="sub">Abbiamo ripercorso i momenti salienti dell’anno</p></div>`},
  /* 4 */ {d:5500,pal:'pal-a',html:`<div class="z"><h2 class="lime">Hai fatto un sacco di cose quest’anno</h2><p class="sub">Abbiamo fatto due conti</p></div>`},
@@ -202,7 +206,8 @@ const S = [
 
 const stage = document.getElementById('stage'), bars = document.getElementById('bars'), aud = document.getElementById('aud');
 const bgm = new Audio(); bgm.loop = true; bgm.volume = .5; if(CFG.musicaSottofondo) bgm.src = CFG.musicaSottofondo;
-const bgmOn = () => { if(!muted && CFG.musicaSottofondo) bgm.play().catch(()=>{}) };
+let bgmStarted = false;
+const bgmOn = () => { if(!muted && CFG.musicaSottofondo){ bgmStarted = true; bgm.muted = false; bgm.play().catch(()=>{}) } };
 let cur = -1, t0 = 0, elapsed = 0, dur = 5000, ready = false, started = false, raf = 0, muted = false;
 const prog = document.getElementById('prog'), nextbtn = document.getElementById('nextbtn');
 function setReady(b){ ready=b; nextbtn.classList.toggle('on', b && cur<S.length-1) }
@@ -225,7 +230,7 @@ S.forEach((s,i)=>{
 });
 function unlockMedia(){
   S.forEach(s=>{ const v=s.el; if(!v) return; v.muted=true; const p=v.play(); if(p&&p.then) p.then(()=>{ v.pause(); v.currentTime=0; v.muted=muted }).catch(()=>{}) });
-  if(CFG.musicaSottofondo){ bgm.muted=true; const p=bgm.play(); if(p&&p.then) p.then(()=>{ bgm.pause(); bgm.currentTime=0; bgm.muted=muted }).catch(()=>{}) }
+  if(CFG.musicaSottofondo){ bgm.muted=true; const p=bgm.play(); if(p&&p.then) p.then(()=>{ if(!bgmStarted){ bgm.pause(); bgm.currentTime=0; bgm.muted=muted } }).catch(()=>{}) }
 }
 
 function show(i){
